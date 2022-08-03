@@ -120,3 +120,106 @@ devOps 팀의 핵심 지표
 문화 성숙도를 평가할 수 있는 지표 설정하고 추적하는 것이 좋다.
 
 -->
+
+## devOps 엔지니어 성장전략
+<!--
+
+devOps 로드맵. 이거 백엔드하고 프론트엔드도 있었던듯 ㅋㅋㅋ 비슷한 곳에서 찾아보면 되겠다. 맞네 ㅋㅋ
+
+GO가 좋다? 써드 파티에 대한 지원이 잘되는 언어. 쉘스크립트?
+
+운영체제에 대한 이해 필수... 인프라 구축 해야되니까. 시스템이 low level에서 어떻게 작동하는지 알아야. 운영체제가 프로세스, 쓰레드, 동시성을 어떻게 관리하는지. 네트워크, 소켓 등. 기본(!)적이고 중요한 내용들.
+
+system-d init-d? system-d 정도는 보는게 좋다?
+
+서버 관리 관점.
+linux / unix / windows / macOS
+
+linux 기반 많다. Devian, 레드햇(?) 계열이 많이 쓰임. 이 계열의 패키지 매니저 어떻게 쓰는지.
+
+배쉬 스크립트. (쉘 스크립트?) 터미널 상에서 동작하는 에디터, vim 같은거 쓰면 좋음.
+
+테스트 manipulation, process monitoring, network, system performance 등 모니터링 도구 알면 좋지. 어떤 명령어, 어떤 상황에서 쓸지 알아두면 좋음.
+
+terminal muliplexer. tmux 등.
+
+네트워크 프로토콜, 보안. 
+http, https, ftp, ssh(서버접속), ssl / tls (보안), port forwarding등
+
+reverse proxy, caching server, forward proxy, load balancer 중요함
+
+웹서버
+Nginx, apache 등 예전부터 씀. Nginx 필수라고. 자바계열 tomcat. Envoy 도 많이 쓴다?
+--
+Infrastructure as Code
+
+gitlab CI, Jenkins 레거시이지만 아직 많이쓰니까..., github actions, circle CI.
+
+circle CI 돈없는 스텁들 많이씀 ㅋㅋㅋ
+
+설정 관리
+ansible, salt 등
+
+infrastructure provisioning
+terraform
+
+--
+virtualization
+
+컨테이너
+일단 도커. 도커 말고 다른거 사용하려는 움직임 있긴 함.
+
+container orchestration
+kubernetes
+--
+s/w & infrastructure monitoring
+
+log management
+Elastic stack 요거 쓰면 infrastructure monitoring이랑 app monitoring도 할 수 있음
+
+infrastructure monitoring
+prometheus
+
+application monitoring
+Jaeger, New Relic 등
+---
+cloud provider
+AWS
+---
+
+신입 devOps 엔지니어는 가능한가?
+
+신입은 불가능하다... 아니면 devOps라는게 문화이기때문에 엔지니어가 필요없다는 이야기도...
+
+신입은 많지 않았다고. system engineer 하다가 넘어가는 경우, backend 하다가 넘어가는 경우. 데이터 플랫폼 엔지니어 하다가 넘어가는 경우도. 아니면 보안에서 기술보안쪽 하다가 인프라쪽.
+
+어쨋든 다 인프라와 관련된걸 다루다 보니까 데브옵스 엔지니어쪽으로 넘어오게 됨. 주니어 요즘들어 지원하는 사람이 많아지긴 했는데... 회사 입장에서는 데브옵스 엔지니어를 신입으로 뽑는다는 자체가 좀 도전적인...
+
+devOps 엔지니어가 문제를 대하는 자세
+
+infra단의 여러 시스템을 구축할 필요가 있음. 정해진 일련의 작업 절차가 있음.
+1. 기능성 확보
+일단 동작하도록
+2-1. 안정성 확보
+안정적으로 동작하도록. 고가용성. 데이터를 보관하는 보안
+2-2. 자동화
+다뤄야되는 시스템이 많음... 사내 표준으로 자동화되도록
+3-1. 보안
+데이터에 대한 보안, 접근제어에 대한 보안
+3-2. 최적화
+동일한 스펙에서 더 좋은 성능 내도록 성능 최적화, 비용 최적화
+ 
+기능성만 확보하는건 매뉴얼만 보고 할 수 있음. 더 나아가야.
+
+문제 해결법은 많다. 
+어떤 기술 혹은 도구를 사용해야 될까? 직접 만들어야 되나? 여러가지 고민해봐야지. 기술 선택의 본인의 기준을 정해야. 빠른 기술발전 속에서 오는 혼란을 막으려면 어떤 기준을 가져야. 장기적 비전이 있는가? 충분한 기술 생태계가 있는가?
+
+장애가 발생하면 근본 원인(root cause)을 찾고 장애 기록(post-mortem)을 남기는 습관을 길러야.
+
+지금 조직에서 깊게 공부해 볼 문제 혹은 기술을 선택하여 시간 투자를 해보자.
+조직 내에서 모든 문제를 깊이 있게 다루면 업무 처리 시간이 늦어져서 문제 발생할 가능성도... 문제들을 대충 인터넷에서 해결방법 찾아서 처리하면 남는게 없다. 그 중에서 뭔가 선택해서 파 보는것도 좋음.
+
+
+
+
+-->
