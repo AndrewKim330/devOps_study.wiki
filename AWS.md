@@ -10,7 +10,7 @@ AWS management console에 로그인. 루트 사용자로 로그인
 
 -->
 
-### AWS free-tier
+## AWS free-tier
 <!--
 
 사용량에 따라 과금되는 시스템.
@@ -69,5 +69,92 @@ chmod 600 키이름
 ls -l 해서 보면 권한 없어진거 확인할 수 있음.
 
 이 뒤에 똑같이 ssh 해보면 잘 됨.
+
+-->
+
+## AWS CLI tools
+<!--
+
+brew install awscli로 설치
+
+aws access key 필요.
+
+로그인해서 보안자격증명 > 액세스 관리 > 액세스 키에서 키 확인하고 다운 받을 수 있지.
+
+CLI 자격증명 설정하는데 우선순위 있음. 
+
+*CLI 명령어 옵션 > *환경 변수 > CLI 자격증명 파일 > CLI 설정 파일 > 컨테이너 자격증명(ECS) > *인스턴스 프로파일 자격증명(EC2)
+*표시한 것이 실무에서 자주 쓰이는 것들
+
+CLI 명령어
+--profile 이용해서 프로파일 설정
+
+CLI 설정 파일
+~/.aws/config에 위치함
+코드편집기로 해당 파일 들어가서
+
+[default]
+aws_access_key_id=아이디
+aws_secret_access_key=비밀키
+
+요런식으로 넣어주면 됨.
+
+그리고 aws sts get-caller-identity로 계정 ID 확인할 수 있음.
+
+그리고 다른 정보도 넣어줄 수 있음. 특히 리전 설정. AWS는 일부 소수 글로벌 서비스 제외하면 대부분 리전 서비스. 사전에 기본 리전 설정 안해주면 뭐 할때마다 리전 설정 명령어 넣어줘야됨. 설정파일에 설정값 넣어주면 편하지.
+
+하나 예를 들어보자.
+
+aws ec2 describe-key-pairs 
+ec2 키페어 볼 수 있음. 근데 리전 없으면 지정해줘야됨.
+aws ec2 describe-key-pairs --region ap-northeast-2 요딴식으로
+
+그래서 설정파일 안에 region=ap_northeast-2 요렇게 추가해주면 --region 안넣어줘도 됨
+
+출력 형태도 정할 수 있음. 기본적으로 json 형태. text, table, yaml등으로 출력할 수 있음. 요거도 --output 옵션 넣어서 출력 방법 정할 수 있는데, 설정파일 안에 추가해줄 수 있음
+output=yaml 이런식으로
+
+프로파일 설정 가능. default 말고 다른 여러 계정 사용가능. 실무에서 많이 쓴다고.
+- 여러 aws 계정 운영
+- 동일 계정 내에 여러 리전 운영
+- 동일 계정 내에서 여러 IAM 역할 전환 수행
+- AWS SSO 조직 내 SSO 역할 수행
+
+aws configure get region 명령어 사용하면 현재 프로파일이 돌아가는 리전 볼 수 있음
+
+aws configure get region --profile 프로파일명 하면 특정 프로파일의 리전정보 볼 수 있고.
+
+
+환경변수
+access_key, 사용자 프로파일 등
+
+export AWS_PROFILE=ap-north-northeast-1 해서 환경 변수 불러오기 하면 리전 확인할 수 있음.
+
+aws configure get region 해보면 northeast-1 나오겠지.
+
+인스턴스 프로파일
+IAM 역할을 EC2 머신에 부여하기 위해. EC2 내에서 AWS 서비스에 대한 권한을 수행할 수 있게 됨
+
+
+
+기본적인 awscli 명령어 구조
+
+aws <command> <subcommand> [options and parameters] 요딴식으로.
+
+aws --version 버전확인
+
+aws help 그냥 cli에 대한 도움말
+
+aws <command> help 해당 command에 대한 도움말
+
+aws <command> <subcommand> help 해당 subcommand에 대한 도움말
+
+디버그 모드 활성화
+
+예를들어, aws sts get-caller-identity -- debug 해보면 로그 개많이 찍히네 ㅋㅋㅋㅋ 호출될때 디버그 메시지들 다 볼 수 있음
+
+현재 자격증명 정보 확인
+
+aws sts get-caller-identity
 
 -->
