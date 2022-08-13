@@ -158,3 +158,30 @@ aws <command> <subcommand> help 해당 subcommand에 대한 도움말
 aws sts get-caller-identity
 
 -->
+
+## AWS CLI 도구 설치 (ubuntu)
+<!--
+
+ubuntu 안깔려 있으니 docker 컨테이너 위에서 돌리자...
+
+- docker search ubuntu
+- docker pull ubuntu:latest
+- docker run --rm -it --entrypoint /bin/sh ubuntu
+
+terminal 상에서 요렇게 치니까 ubuntu 돌려지네. 별명도 붙여주면 더 좋을듯..
+
+그래서 sudo apt update 쳤는데 sudo 없다고? 음... 처음 겪어보는거라... 검색해보니
+https://yongho1037.tistory.com/720
+요기꺼 따라하니까 되네
+그래서 다시,
+
+- sudo apt update
+- sudo apt install unzip build-essential curl
+
+압축 풀어주는건가... curl은 uri에서 데이터 받아오려고 하는거같고. build-essential은 찾아보자...
+
+여튼 요거하고 
+https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+요기에 있는 AWS-cli 설치 커맨드 3줄 있는거 설치하면 됨... 설치했는데 잘 안되네... 그리고 도커 exit하니까 컨테이너없어지고... 다시 해보자...
+
+-->
