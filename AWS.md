@@ -185,3 +185,11 @@ https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
 요기에 있는 AWS-cli 설치 커맨드 3줄 있는거 설치하면 됨... 설치했는데 잘 안되네... 그리고 도커 exit하니까 컨테이너없어지고... 다시 해보자...
 
 -->
+
+## AWS 계정 MFA 활성화
+
+<!--
+
+MFA? 다단계인증이라는데 자세히 모르겠다...
+
+-->
